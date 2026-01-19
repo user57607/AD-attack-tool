@@ -1,0 +1,154 @@
+dn: dc=contoso,dc=local
+objectClass: top
+objectClass: dcObject
+objectClass: organization
+o: Contoso Corp
+dc: contoso
+
+dn: cn=admin,dc=contoso,dc=local
+objectClass: simpleSecurityObject
+objectClass: organizationalRole
+cn: admin
+userPassword: {SSHA}WDt6oY+VTXb6MkgNKKWBE6W/k4H4QzrW
+
+# OU структура
+dn: ou=Users,dc=contoso,dc=local
+objectClass: organizationalUnit
+ou: Users
+
+dn: ou=Groups,dc=contoso,dc=local
+objectClass: organizationalUnit
+ou: Groups
+
+dn: ou=Computers,dc=contoso,dc=local
+objectClass: organizationalUnit
+ou: Computers
+
+dn: ou=Engineering,ou=Users,dc=contoso,dc=local
+objectClass: organizationalUnit
+ou: Engineering
+
+dn: ou=Sales,ou=Users,dc=contoso,dc=local
+objectClass: organizationalUnit
+ou: Sales
+
+# Пользователи Engineering
+dn: uid=john.doe,ou=Engineering,ou=Users,dc=contoso,dc=local
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+uid: john.doe
+cn: John Doe
+sn: Doe
+givenName: John
+userPassword: {SSHA}Mq73CXkrA5QrOgA+B9zUQBB6y3cQEZ6K
+mail: john.doe@contoso.local
+title: Senior Engineer
+
+dn: uid=jane.smith,ou=Engineering,ou=Users,dc=contoso,dc=local
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+uid: jane.smith
+cn: Jane Smith
+sn: Smith
+givenName: Jane
+userPassword: {SSHA}H0yRWxNjQE5VUe4y6ShKqA4y3cQEZ6K
+mail: jane.smith@contoso.local
+title: Engineer
+
+# Пользователи Sales
+dn: uid=bob.jones,ou=Sales,ou=Users,dc=contoso,dc=local
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+uid: bob.jones
+cn: Bob Jones
+sn: Jones
+givenName: Bob
+userPassword: {SSHA}K3zVQxPqRE5VUe4y6ShKqA4y3cQEZ6K
+mail: bob.jones@contoso.local
+title: Sales Manager
+
+dn: uid=alice.wilson,ou=Sales,ou=Users,dc=contoso,dc=local
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+uid: alice.wilson
+cn: Alice Wilson
+sn: Wilson
+givenName: Alice
+userPassword: {SSHA}L9xWQyPsTE5VUe4y6ShKqA4y3cQEZ6K
+mail: alice.wilson@contoso.local
+title: Sales Rep
+
+# Пользователь администратор
+dn: uid=administrator,ou=Users,dc=contoso,dc=local
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+uid: administrator
+cn: Administrator
+sn: Administrator
+givenName: Administrator
+userPassword: {SSHA}K9xWQyPsTE5VUe4y6ShKqA4y3cQEZ6K
+mail: administrator@contoso.local
+title: System Administrator
+
+# Группы
+dn: cn=Engineering,ou=Groups,dc=contoso,dc=local
+objectClass: groupOfNames
+cn: Engineering
+description: Engineering Department
+member: uid=john.doe,ou=Engineering,ou=Users,dc=contoso,dc=local
+member: uid=jane.smith,ou=Engineering,ou=Users,dc=contoso,dc=local
+
+dn: cn=Sales,ou=Groups,dc=contoso,dc=local
+objectClass: groupOfNames
+cn: Sales
+description: Sales Department
+member: uid=bob.jones,ou=Sales,ou=Users,dc=contoso,dc=local
+member: uid=alice.wilson,ou=Sales,ou=Users,dc=contoso,dc=local
+
+dn: cn=Domain Admins,ou=Groups,dc=contoso,dc=local
+objectClass: groupOfNames
+cn: Domain Admins
+description: Domain Administrators
+member: uid=administrator,ou=Users,dc=contoso,dc=local
+
+dn: cn=Domain Users,ou=Groups,dc=contoso,dc=local
+objectClass: groupOfNames
+cn: Domain Users
+description: All Users
+member: uid=john.doe,ou=Engineering,ou=Users,dc=contoso,dc=local
+member: uid=jane.smith,ou=Engineering,ou=Users,dc=contoso,dc=local
+member: uid=bob.jones,ou=Sales,ou=Users,dc=contoso,dc=local
+member: uid=alice.wilson,ou=Sales,ou=Users,dc=contoso,dc=local
+member: uid=administrator,ou=Users,dc=contoso,dc=local
+
+# Компьютеры
+dn: cn=WORKSTATION01,ou=Computers,dc=contoso,dc=local
+objectClass: device
+objectClass: top
+cn: WORKSTATION01
+description: John Doe Workstation
+serialNumber: 001
+
+dn: cn=SERVER01,ou=Computers,dc=contoso,dc=local
+objectClass: device
+objectClass: top
+cn: SERVER01
+description: Engineering Server
+serialNumber: 002
+
+dn: cn=SERVER02,ou=Computers,dc=contoso,dc=local
+objectClass: device
+objectClass: top
+cn: SERVER02
+description: Sales Server
+serialNumber: 003
